@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { C, FONT_DISPLAY } from "./palette";
-import { SITE, NAV_LINKS } from "./config.js";
+import { SITE, NAV_LINKS, appStoreLink } from "./config.js";
 import { parsePath, resolveInSeason, buildPath, teamSlug } from "./routes.js";
 import { LEAGUE, seasonLabel } from "./league.js";
 import { pageMeta, applyHead } from "./pageMeta.js";
@@ -171,7 +171,7 @@ function SiteHeader() {
 
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <a
-            href={SITE.appStoreUrl}
+            href={appStoreLink("nav")}
             target="_blank"
             rel="noreferrer"
             className="hf-btn hf-btn--primary hf-nav-desktop"
@@ -212,7 +212,7 @@ function SiteHeader() {
               </a>
             ))}
             <a
-              href={SITE.appStoreUrl}
+              href={appStoreLink("menu")}
               target="_blank"
               rel="noreferrer"
               className="hf-btn hf-btn--primary"
@@ -541,7 +541,7 @@ function SiteFooter({ updated }) {
             title="This site"
             links={[
               ["Multi-season trends", "/trends"],
-              ["Get the app", SITE.appStoreUrl],
+              ["Get the app", appStoreLink("footer")],
               ["Contact", `mailto:${SITE.contactEmail}`],
             ]}
           />
