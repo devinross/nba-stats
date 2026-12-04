@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { C, FONT_DISPLAY, FONT_BODY } from "./palette";
 import StaleNote from "./StaleNote.jsx";
-import SourceNote from "./SourceNote.jsx";
+import { SourceRef } from "./PageSources.jsx";
 import { qualifyByMinutes, qualifyNote } from "./qualify.js";
 import {
   ScatterChart, Scatter, XAxis, YAxis, ZAxis, CartesianGrid,
@@ -136,7 +136,7 @@ export default function OnOffChart({ onOff, teamGames = 0, selectedName, stale, 
       {note && (
         <p style={{ fontSize: 11, color: C.MUTE, margin: "6px 2px 0", lineHeight: 1.5 }}>{note}</p>
       )}
-      <SourceNote source={source} />
+      <SourceRef source={source} section="On/off impact" />
     </section>
   );
 }

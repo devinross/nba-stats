@@ -14,7 +14,7 @@ import { AssistNetwork, AssistDiet, AssistedShare } from "./AssistCharts.jsx";
 import ShootingWinChart, { MetricButton } from "./ShootingWinChart.jsx";
 import CourtChart, { ZoneTable } from "./CourtChart.jsx";
 import StaleNote from "./StaleNote.jsx";
-import SourceNote from "./SourceNote.jsx";
+import { SourceRef } from "./PageSources.jsx";
 import {
   ShotTypeChart, ShotTypeTable, ShotTypeCaveat,
   TeamDefendTable, DefendExplainer,
@@ -164,7 +164,7 @@ function Section({ title, hint, stale, source, children, style }) {
       </div>
       <StaleNote stale={stale} />
       {children}
-      <SourceNote source={source} />
+      <SourceRef source={source} section={title} />
     </section>
   );
 }
@@ -601,7 +601,7 @@ export default function TeamView({ games, roster, onOff, fourFactors, teamRanks,
             <span>3P {shooting.tpm}/{shooting.tpa}</span><span>·</span>
             <span>FT {shooting.ftm}/{shooting.fta}</span>
           </div>
-          <SourceNote source={src("teamShooting")} />
+          <SourceRef source={src("teamShooting")} section="Team shooting" />
         </section>
 
         {/* Scoring share */}
@@ -625,7 +625,7 @@ export default function TeamView({ games, roster, onOff, fourFactors, teamRanks,
               </div>
             </div>
           ))}
-          <SourceNote source={src("scoringShare")} />
+          <SourceRef source={src("scoringShare")} section="Scoring share" />
         </section>
       </div>
 

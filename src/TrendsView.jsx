@@ -5,7 +5,7 @@ import {
   Tooltip, ReferenceLine, ResponsiveContainer, BarChart, Bar, Cell,
 } from "recharts";
 import { WIN_ZONES, MetricButton, zoneMetric, fitTrend } from "./ShootingWinChart.jsx";
-import SourceNote from "./SourceNote.jsx";
+import { SourceRef } from "./PageSources.jsx";
 import { sourceFor } from "./sources.js";
 import { seasonLabel } from "./league.js";
 
@@ -63,7 +63,7 @@ function Section({ title, hint, source, children }) {
         {hint && <span style={{ fontSize: 11, color: C.MUTE }}>{hint}</span>}
       </div>
       {children}
-      <SourceNote source={source} />
+      <SourceRef source={source} section={title} />
     </section>
   );
 }
