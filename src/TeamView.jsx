@@ -14,6 +14,7 @@ import { AssistNetwork, AssistDiet, AssistedShare } from "./AssistCharts.jsx";
 import ShootingWinChart, { MetricButton } from "./ShootingWinChart.jsx";
 import CourtChart, { ZoneTable } from "./CourtChart.jsx";
 import StaleNote from "./StaleNote.jsx";
+import ScoutingReport from "./ScoutingReport.jsx";
 import { SourceRef } from "./PageSources.jsx";
 import {
   ShotTypeChart, ShotTypeTable, ShotTypeCaveat,
@@ -309,7 +310,7 @@ function ProfileTooltip({ active, payload, metric }) {
   );
 }
 
-export default function TeamView({ games, roster, onOff, fourFactors, teamRanks, playerAdv, lineups, errors = {}, stale = {}, season, teamId, teamName = "Team", teamProfiles = [], upcoming = [], shotZones = null, shotTypes = null, rotation = null, assists = null, leagueShotZones = [], leagueShotTypes = null, teamZoneWins = [], playerHref, onPlayer }) {
+export default function TeamView({ games, roster, onOff, fourFactors, teamRanks, playerAdv, lineups, errors = {}, stale = {}, season, teamId, teamName = "Team", teamProfiles = [], upcoming = [], shotZones = null, shotTypes = null, rotation = null, assists = null, leagueShotZones = [], leagueShotTypes = null, teamZoneWins = [], playerHref, onPlayer, report = null }) {
   // Footnote links back to the nba.com page each section was built from, so
   // any number here can be checked against the source it came from.
   const src = useMemo(
@@ -503,6 +504,8 @@ export default function TeamView({ games, roster, onOff, fourFactors, teamRanks,
 
   return (
     <main className="hf-container" style={{ paddingTop: 24, paddingBottom: 40 }}>
+      <ScoutingReport text={report} />
+
       {/* Headline tiles */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 12, marginBottom: 24 }}>
         <BigTile label="Record" value={`${team.wins}–${team.losses}`} sub={`${team.winPct}% win rate`} accent={C.BRAND} />

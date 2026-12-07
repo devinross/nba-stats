@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "fetch": "node scripts/fetch-data.mjs",
+    "postfetch": "node scripts/build-player-pool.mjs",
+    "pool": "node scripts/build-player-pool.mjs",
     "dev": "vite",
     "build": "vite build && node scripts/prerender.mjs && node scripts/indexnow.mjs",
     "refresh": "node scripts/fetch-data.mjs && npm run build",
