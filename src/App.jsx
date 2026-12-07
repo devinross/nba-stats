@@ -157,10 +157,19 @@ function Logo() {
   );
 }
 
-// Site header, matched to the marketing site's: sticky, hairline bottom rule,
+// Site header, matched to the marketing site's: sticky, hairline bottom rule
+// (shown once the page scrolls),
 // blurred translucent page color behind it, right-aligned nav links.
 function SiteHeader() {
   const [open, setOpen] = useState(false);
+  // The divider only shows once the page has scrolled under the header.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 0);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
     <header
       style={{
@@ -170,7 +179,8 @@ function SiteHeader() {
         backdropFilter: "saturate(140%) blur(10px)",
         WebkitBackdropFilter: "saturate(140%) blur(10px)",
         background: "color-mix(in srgb, var(--ink) 78%, transparent)",
-        borderBottom: `1px solid ${C.LINE}`,
+        borderBottom: `1px solid ${scrolled || open ? C.LINE : "transparent"}`,
+        transition: "border-color .2s",
       }}
     >
       <div
@@ -563,7 +573,7 @@ function SiteFooter({ updated }) {
 function Shell({ index, league, route, setRoute, seasonLoading }) {
   const currentSeason = index.currentSeason;
 
-  const { teams, teamRanks, teamProfiles, leagueShotZones, leagueShotTypes, positionShotZones, positionShotTypes, teamZoneWins, meta } = league;
+  const { teams, teamRanks, teamProfiles, leagueShotZones, leagueShotTypes, positionShotZones, positionShotTypes, teamZoneWins, teamFactorWins, meta } = league;
   const {
     standings = [], scoreboard = [], leaders = null,
   } = league;
@@ -817,6 +827,7 @@ function Shell({ index, league, route, setRoute, seasonLoading }) {
           leaders={leaders}
           teamRanks={teamRanks}
           teamZoneWins={teamZoneWins}
+          teamFactorWins={teamFactorWins}
           stale={league.stale || {}}
           season={season}
           seasonName={seasonLabel(season)}
@@ -856,6 +867,7 @@ function Shell({ index, league, route, setRoute, seasonLoading }) {
           leagueShotZones={leagueShotZones}
           leagueShotTypes={leagueShotTypes}
           teamZoneWins={teamZoneWins}
+          teams={teams}
           playerHref={playerHrefByName}
           onPlayer={goToPlayerByName}
           report={scoutingTeam}
