@@ -1287,7 +1287,7 @@ const dietMinAssists = (games) => Math.max(8, Math.round(games * 0.75));
  * so a traded player's assists stay with the club he made them for.
  */
 function aggregateAssists(byGame, teamIds, orderByTeam, names) {
-  const blank = () => ({ pairs: new Map(), split: new Map(), given: new Map(), diet: new Map(), scorers: new Map(), games: new Set() });
+  const blank = () => ({ pairs: new Map(), split: new Map(), given: new Map(), buckets: new Map(), diet: new Map(), scorers: new Map(), games: new Set() });
   const perTeam = new Map(teamIds.map((id) => [id, blank()]));
   // Assists whose passer couldn't be named are counted rather than dropped
   // quietly: a rate that starts climbing means the description format moved.
@@ -1321,6 +1321,7 @@ function aggregateAssists(byGame, teamIds, orderByTeam, names) {
       const d = t.diet.get(assister) || { ast: 0, buckets: new Map() };
       d.ast++;
       d.buckets.set(bucket, (d.buckets.get(bucket) || 0) + 1);
+      t.buckets.set(bucket, (t.buckets.get(bucket) || 0) + 1);
       t.diet.set(assister, d);
     }
   }
@@ -1388,6 +1389,9 @@ function aggregateAssists(byGame, teamIds, orderByTeam, names) {
       minAssists: dietMinAssists(t.games.size),
       network,
       web,
+      // Every assist on the team by the shot it became — the team-wide view of
+      // "what each pass creates", which `diet` (playmakers over a cutoff) can't sum to.
+      teamBuckets: [...t.buckets].sort((a, b) => b[1] - a[1]),
       diet,
       scorers,
     });
