@@ -549,6 +549,7 @@ function SiteFooter({ updated }) {
             links={[
               ["Home", SITE.parentUrl],
               ["WNBA Stats", SITE.wnbaUrl],
+              ["NCAA Stats", SITE.ncaaUrl],
               ["Blog", `${SITE.parentUrl}/blog`],
               ["FAQ", `${SITE.parentUrl}/faq`],
             ]}

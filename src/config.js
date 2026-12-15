@@ -13,8 +13,9 @@ export const SITE = {
   parentName: "Highlight Factory",
   url: "https://nba.highlightfactory.app",
   parentUrl: "https://highlightfactory.app",
-  // Sibling subdomain — the WNBA build of this same stats site.
+  // Sibling subdomains — the WNBA and NCAA builds of this same stats site.
   wnbaUrl: "https://wnba.highlightfactory.app",
+  ncaaUrl: "https://ncaa.highlightfactory.app",
   tagline: "Every NBA team, broken down — shot zones, four factors, lineups and on/off impact.",
   description:
     "NBA team and player analytics from Highlight Factory: shot-zone maps, four factors, lineup net ratings, on/off impact and league-wide rankings, refreshed nightly.",
@@ -33,7 +34,10 @@ export const appStoreLink = (placement) =>
   `${SITE.appStoreUrl}?pt=${SITE.appStoreProviderToken}&ct=nba-site-${placement}&mt=8`;
 
 // Right-aligned in the header, followed by the main-site pill button.
-export const NAV_LINKS = [{ href: SITE.wnbaUrl, label: "WNBA Stats" }];
+export const NAV_LINKS = [
+  { href: SITE.wnbaUrl, label: "WNBA Stats" },
+  { href: SITE.ncaaUrl, label: "NCAA Stats" },
+];
 
 // Absolute URL helper for canonical + og:url.
 export const abs = (path = "/") =>
